@@ -154,7 +154,7 @@ public class MoviesHandler extends BaseHttpHandler {
         Optional<Movie> movie = store.getById(id);
 
         if (movie.isEmpty()) {
-            sendError(exchange, 404, "Фильм не найден");
+            sendError(exchange, 404, String.format("Фильм c id=%d не найден", id));
             return;
         }
 
@@ -166,7 +166,7 @@ public class MoviesHandler extends BaseHttpHandler {
         boolean deleted = store.delete(id);
 
         if (!deleted) {
-            sendError(exchange, 404, "Фильм не найден");
+            sendError(exchange, 404, String.format("Фильм c id=%d не найден", id));
             return;
         }
 

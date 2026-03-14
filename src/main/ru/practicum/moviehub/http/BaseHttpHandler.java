@@ -23,8 +23,8 @@ public abstract class BaseHttpHandler implements HttpHandler {
 
         exchange.sendResponseHeaders(status, responseBytes.length);
 
-        try (OutputStream os = exchange.getResponseBody()) {
-            os.write(responseBytes);
+        try (OutputStream outputStream = exchange.getResponseBody()) {
+            outputStream.write(responseBytes);
         }
     }
 
